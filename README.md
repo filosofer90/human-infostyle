@@ -90,7 +90,7 @@ skills/human-infostyle/
 ## Источники и лицензия
 
 Лицензия MIT. Скил — производная работа от двух проектов под MIT, их уведомления об авторских
-правах сохранены в [LICENSE](LICENSE):
+правах сохранены в [LICENSE](LICENSE), подробности — в [NOTICE](NOTICE):
 
 - [infostyle-skill](https://github.com/artgas1/infostyle-skill), © 2026 artgas1 — версия 1.1.0.
   Основан на книге М. Ильяхова и Л. Сарычевой «Пиши, сокращай» и сервисе [Главред](https://glvrd.ru).
