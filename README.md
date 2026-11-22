@@ -1,0 +1,124 @@
+# human-infostyle
+
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
+Скил для Claude, который редактирует текст так, чтобы он был ясным, конкретным и звучал как
+написанный человеком. Объединяет два открытых скила:
+
+- **[infostyle-skill](https://github.com/artgas1/infostyle-skill)** (artgas1) — редактура по
+  инфостилю Максима Ильяхова: убирает стоп-слова, штампы, канцелярит, пустые оценки и
+  манипуляции, подстраивается под тип текста.
+- **[humanizer](https://github.com/blader/humanizer)** (Siqi Chen) — убирает признаки текста
+  от нейросети по материалам Википедии «Signs of AI writing», не теряя фактов и голоса автора.
+
+**[English summary below](#english)**
+
+## Зачем объединять
+
+Инфостиль чистит текст от воды, humanizer — от следов нейросети. Это разные слои. Текст без
+единого стоп-слова может состоять из одних «это не просто X, а Y» и выводов-лозунгов. Текст
+без следов ИИ может быть полон канцелярита. Скил проверяет оба.
+
+## Что делает
+
+- Убирает воду: вводные, усилители, пустые оценки, канцелярит, штампы, лишний пассив,
+  отглагольные существительные, давление и лесть.
+- Убирает 26 признаков нейросети: «не X, а Y», выводы одной строкой, разгоны вроде «давайте
+  разберёмся», тройки по привычке, тире-затычки, раздутую значимость, чужой авторитет,
+  жирные метки, остатки чат-бота, пересказ того, что собеседник и так знает.
+- Подстраивает строгость под тип текста: кнопка, форма, ошибка, пуш, SMS, модальное окно,
+  лендинг, email, статья, пост, ответ в переписке, поддержка, документация.
+- Сохраняет голос автора, а если дан образец текста — подстраивается под него.
+- Работает с русским и английским текстом: для английского — оригинальные правила humanizer.
+- Два формата ответа: обычный (контекст, текст, что изменилось, что уточнить) и полный разбор
+  с оценками по пяти шкалам: ясность, конкретика, убедительность, голос, человечность.
+- Режим файла (правит только прозу, код и ссылки не трогает) и встроенный режим для коммитов,
+  пулл-реквестов и писем.
+
+## Чем отличается от источников
+
+- **Не выдумывает факты.** В infostyle было правило «в каждом тексте должна быть цифра», и оно
+  подталкивало модель придумывать цифры. Здесь конкретика берётся только из текста или от
+  пользователя. Нет её — скил ставит заметную заглушку `[срок ответа]` или задаёт вопрос.
+- **Русская типографика.** Humanizer запрещает тире целиком, но в русском тире часто
+  обязательно («Москва — столица»). Здесь убирается только тире-затычка, которым склеено всё
+  подряд. Кавычки — «ёлочки». Английские правила про дефисы и прямые кавычки заменены
+  русскими: цепочки родительного падежа и смешанная типографика.
+- **Русские примеры.** Все признаки нейросети описаны на русских примерах; нумерация §1–§26
+  совпадает с английской версией.
+- **Новые типы текста:** посты и ответы в переписке.
+
+## Состав
+
+```
+skills/human-infostyle/
+├── SKILL.md                         порядок работы, правила, формат ответа
+└── references/
+    ├── ai-patterns-ru.md            26 признаков текста от нейросети (русская адаптация humanizer)
+    ├── ai-patterns-en.md            оригинальные признаки humanizer для английского текста
+    ├── stop-words.md                15 категорий стоп-слов инфостиля
+    ├── manipulation-patterns.md     12 манипулятивных приёмов
+    ├── text-types.md                правила по типам текста
+    ├── scoring.md                   шкалы оценки и чеклист Ильяхова
+    └── examples.md                  примеры «до» и «после»
+```
+
+## Установка
+
+### Claude Code
+
+```bash
+/plugin marketplace add filosofer90/human-infostyle
+/plugin install human-infostyle@human-infostyle
+/reload-plugins
+```
+
+Или вручную: скопируйте папку `skills/human-infostyle` в `~/.claude/skills/` (для всех
+проектов) или в `.claude/skills/` проекта.
+
+### Claude.ai
+
+Заархивируйте папку `skills/human-infostyle` в ZIP и загрузите её в разделе скилов в
+настройках Claude, либо попросите Claude добавить скил из этого репозитория.
+
+## Как пользоваться
+
+Пишите обычными словами: «отредактируй этот текст», «убери воду», «сделай по-человечески»,
+«текст звучит как нейросеть, поправь». Скил можно вызвать и по имени `human-infostyle`. Можно указать режим (лёгкая правка, стандартная,
+глубокая переработка), попросить полный разбор с оценками или дать путь к файлу.
+
+## Источники и лицензия
+
+Лицензия MIT. Скил — производная работа от двух проектов под MIT, их уведомления об авторских
+правах сохранены в [LICENSE](LICENSE):
+
+- [infostyle-skill](https://github.com/artgas1/infostyle-skill), © 2026 artgas1 — версия 1.1.0.
+  Основан на книге М. Ильяхова и Л. Сарычевой «Пиши, сокращай» и сервисе [Главред](https://glvrd.ru).
+- [humanizer](https://github.com/blader/humanizer), © 2025 Siqi Chen — версия 4.0.0.
+  Основан на странице Википедии [«Signs of AI writing»](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing)
+  (WikiProject AI Cleanup).
+
+Список изменений — в [CHANGELOG.md](CHANGELOG.md).
+
+---
+
+<a id="english"></a>
+
+## English
+
+**human-infostyle** is a Claude skill that edits text to be clear, concrete and human-sounding.
+It merges [infostyle-skill](https://github.com/artgas1/infostyle-skill) by artgas1 (Russian
+editing by Maxim Ilyakhov's "information style": removes filler, clichés, bureaucratese, empty
+praise and manipulation) with [humanizer](https://github.com/blader/humanizer) by Siqi Chen
+(removes AI writing patterns based on Wikipedia's "Signs of AI writing", without losing facts or
+the writer's voice).
+
+Changes from the sources: the skill never invents numbers or facts (missing specifics become
+visible placeholders or questions); humanizer's patterns are adapted to Russian with Russian
+examples and Russian typography (dashes that Russian grammar requires stay; «guillemets» are the
+standard quotes); English text is edited with the original humanizer patterns, kept unchanged in
+`references/ai-patterns-en.md`.
+
+Install in Claude Code with `/plugin marketplace add filosofer90/human-infostyle`, then
+`/plugin install human-infostyle@human-infostyle`. MIT License; the original copyright notices are
+kept in [LICENSE](LICENSE).

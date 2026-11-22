@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-marketplace.json",
+  "name": "human-infostyle",
+  "owner": {
+    "name": "filosofer90",
+    "url": "https://github.com/filosofer90"
+  },
+  "metadata": {
+    "description": "Human Infostyle: clear, concrete Russian text without filler and without AI tells."
+  },
+  "plugins": [
+    {
+      "name": "human-infostyle",
+      "source": "./",
+      "description": "Edit text by Ilyakhov's infostyle and remove AI writing patterns, without losing or inventing facts.",
+      "version": "1.0.0",
+      "license": "MIT",
+      "keywords": ["infostyle", "humanizer", "russian", "editing"]
+    }
+  ]
+}

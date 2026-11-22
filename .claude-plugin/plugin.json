@@ -1,0 +1,14 @@
+{
+  "name": "human-infostyle",
+  "version": "1.0.0",
+  "description": "Edit Russian (and English) text so it is clear, concrete and sounds human: Ilyakhov's infostyle plus removal of AI writing patterns. Never invents facts.",
+  "author": {
+    "name": "filosofer90",
+    "url": "https://github.com/filosofer90"
+  },
+  "license": "MIT",
+  "homepage": "https://github.com/filosofer90/human-infostyle",
+  "repository": "https://github.com/filosofer90/human-infostyle",
+  "keywords": ["infostyle", "humanizer", "russian", "editing", "copywriting", "ux-writing", "ai-writing", "ilyakhov"],
+  "skills": "./skills/human-infostyle/"
+}
