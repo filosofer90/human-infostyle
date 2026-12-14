@@ -1,9 +1,10 @@
 # AI writing patterns: English (original humanizer)
 
 Use this file for English text. It is the "patterns" part of [humanizer](https://github.com/blader/humanizer)
-by Siqi Chen (MIT License, version 4.0.0), copied without changes. Section numbers §1–§26 match
+by Siqi Chen (MIT License, version 4.0.0), copied without changes except §8. Section numbers §1–§26 match
 `ai-patterns-ru.md`. For Russian text use `ai-patterns-ru.md`: §8 (dashes), §10 (hyphens) and §21
-(curly quotes) below are rules of English typography and do not apply to Russian.
+(curly quotes) below are rules of English typography and do not apply to Russian. §8 is
+tightened here: em dashes are banned outright, even if the writer's sample uses them.
 
 The patterns are numbered strongest first, by how rarely a careful writer would use one on purpose:
 §1 to §5 justify an edit on one sighting, and a pattern marked *weak alone* needs other tells in the
@@ -156,7 +157,7 @@ Shapes and punctuation applied everywhere, whether or not the meaning asks for t
 
 ### 8. Dashes as the universal connector
 
-**Rule:** The final rewrite must not contain em dashes (—) or en dashes (–) unless the writer's sample uses them; then match the sample's rate. Replace each dash with a period, comma, colon, or parentheses, or rewrite the sentence. This includes spaced dashes and double hyphens (` -- `) used as dashes. Leave dashes and hyphens inside code blocks, inline code, commands, paths, and URLs alone.
+**Rule:** The final rewrite must not contain em dashes (—), with no exceptions: not even when the writer's sample uses them. Avoid en dashes (–) too, except in number ranges (10–15). Replace each dash with a period, comma, colon, or parentheses, or rewrite the sentence. This includes spaced dashes and double hyphens (` -- `) used as dashes. Leave dashes and hyphens inside code blocks, inline code, commands, paths, and URLs alone.
 
 **Problem:** A dash lets the writer skip choosing how two clauses relate, so a model reaches for it everywhere. Many editors and journalists also use dashes, so one dash is *weak alone*; a text full of them is not.
 
