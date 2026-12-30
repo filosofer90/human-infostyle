@@ -13,7 +13,7 @@ description: >
 argument-hint: <текст или путь к файлу>
 license: MIT
 metadata:
-  version: "1.0.0"
+  version: "1.3.0"
 ---
 
 # Human Infostyle: ясный текст без воды и без следов нейросети
